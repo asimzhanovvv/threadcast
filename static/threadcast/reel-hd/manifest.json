@@ -1,0 +1,78 @@
+{
+  "width": 720,
+  "height": 960,
+  "columns": 2,
+  "rows": 2,
+  "fps": 16,
+  "idle": {
+    "look": {
+      "left": 11,
+      "center": 24,
+      "right": 32
+    },
+    "ambient": [
+      [
+        38,
+        51
+      ],
+      [
+        50,
+        82
+      ]
+    ],
+    "frames": 83,
+    "sheets": [
+      "idle-0.webp",
+      "idle-1.webp",
+      "idle-2.webp",
+      "idle-3.webp",
+      "idle-4.webp",
+      "idle-5.webp",
+      "idle-6.webp",
+      "idle-7.webp",
+      "idle-8.webp",
+      "idle-9.webp",
+      "idle-10.webp",
+      "idle-11.webp",
+      "idle-12.webp",
+      "idle-13.webp",
+      "idle-14.webp",
+      "idle-15.webp",
+      "idle-16.webp",
+      "idle-17.webp",
+      "idle-18.webp",
+      "idle-19.webp",
+      "idle-20.webp"
+    ]
+  },
+  "reveal": {
+    "knit": [
+      3,
+      25
+    ],
+    "lift": [
+      25,
+      55
+    ],
+    "frames": 68,
+    "sheets": [
+      "reveal-0.webp",
+      "reveal-1.webp",
+      "reveal-2.webp",
+      "reveal-3.webp",
+      "reveal-4.webp",
+      "reveal-5.webp",
+      "reveal-6.webp",
+      "reveal-7.webp",
+      "reveal-8.webp",
+      "reveal-9.webp",
+      "reveal-10.webp",
+      "reveal-11.webp",
+      "reveal-12.webp",
+      "reveal-13.webp",
+      "reveal-14.webp",
+      "reveal-15.webp",
+      "reveal-16.webp"
+    ]
+  }
+}

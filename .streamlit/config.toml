@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#d64a14"
+backgroundColor = "#ffffff"
+textColor = "#231f1a"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true
