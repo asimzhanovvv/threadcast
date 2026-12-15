@@ -481,14 +481,25 @@ function createApp(site, info) {
     }
   },{ threshold:.16 });
   for (const part of site.querySelectorAll(".art-reveal")) reveals.observe(part);
+
+  const mobileLayout = matchMedia("(max-width: 639px)");
+  const returnLink = find(".tc-return-forecast");
+  const dataSection = find("#data");
+  function updateReturnLink() {
+    const hidden = !mobileLayout.matches || dataSection.getBoundingClientRect().top > innerHeight / 2;
+    if (returnLink.hidden !== hidden) returnLink.hidden = hidden;
+  }
+
   for (const link of site.querySelectorAll('a[href^="#"]')) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       navigate(link.hash);
+      if (link === returnLink) find("#forecast-h").focus({ preventScroll:true });
     });
   }
-  addEventListener("resize",drawCharts);
+  addEventListener("scroll",updateReturnLink,{ passive:true });
+  addEventListener("resize",() => { drawCharts(); updateReturnLink(); });
   site.dataset.theme = preference("theme") === "dark" ? "dark" : "light";
   localize(preference("language") === "ru" ? "ru" : "en");
   loadRecord(info.presets[0],0);
@@ -499,6 +510,7 @@ function createApp(site, info) {
   } catch {
     if (location.hash) navigate(location.hash,false);
   }
+  updateReturnLink();
   return { finish };
 }
 

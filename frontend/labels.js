@@ -64,6 +64,7 @@ Object.assign(WORDS, {
   skip:["Skip to content","К содержанию"], navForecast:["Forecast","Прогноз"],
   mainNav:["Main navigation","Основная навигация"], menu:["Menu","Меню"],
   action:["Make a forecast","Сделать прогноз"], pill:["Intro to ML final, group 12","Введение в ML, группа 12"],
+  returnForecast:["Back to the forecast","Вернуться к прогнозу"],
   pillMuted:["See the four models","Все четыре модели"], h1:["Forecast a garment team's day","Прогноз продуктивности швейной бригады"],
   lead:["Pick a team, its day and its plan. The model forecasts how much of the plan the team will complete.","Выбери бригаду, день и план. Модель оценивает, какую долю плана выполнит бригада."],
   browse:["Browse the data","Посмотреть данные"], winRecent:["Recent forecasts","Недавние прогнозы"],

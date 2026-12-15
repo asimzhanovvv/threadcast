@@ -229,7 +229,7 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
 .tc-pct.is-hi { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); color: color-mix(in oklab, var(--accent) 78%, var(--ink)); }
 .tc-load { color: var(--action); font-weight: 500; }
 .tc-pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; }
-.tc-pager__btns { display: flex; gap: 8px; }
+.tc-pager__btns, .tc-pager__tools, .tc-pager__pages { display: flex; align-items: center; gap: 8px; }
 .tc-pager .btn:disabled { opacity: .45; pointer-events: none; }
 .tc-hide-sm { }
 
@@ -310,6 +310,8 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
 
 .hero--centred .hero__lead { color: var(--ink); }
 @media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
   .tc-toolbar > .tc-field.span-3 { grid-column: span 6; }
   .tc-pager { flex-wrap: wrap; }
   .tc-win__main { grid-template-columns: 96px 1fr; }

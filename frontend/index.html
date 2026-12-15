@@ -114,7 +114,7 @@
   <section class="section" id="forecast" style="--h: 1; --hm: 2" aria-labelledby="forecast-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="forecast-h"><span data-i18n="fcH">Make a forecast.</span> <span class="muted" data-i18n="fcM">Granny knits the answer.</span></h2>
+        <h2 id="forecast-h" tabindex="-1"><span data-i18n="fcH">Make a forecast.</span> <span class="muted" data-i18n="fcM">Granny knits the answer.</span></h2>
       </div>
       <div class="tc-app" role="region" data-i18n-label="appAria">
         <div class="tc-stage scene art-reveal">
@@ -217,7 +217,20 @@
           <div class="tc-search"><input type="search" id="tc-q" class="tc-q data-search" placeholder="A date, a day or a team" data-i18n-placeholder="searchPlaceholder"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>
       </div>
       <div class="tc-table ui ui-table data-window" tabindex="0" data-i18n-label="dataTitle"><table class="tc-tbl data-table"><thead><tr></tr></thead><tbody></tbody></table></div>
-      <div class="tc-pager"><span class="tc-count t-small muted data-summary" role="status"></span><span class="tc-pager__btns"><button type="button" class="btn btn--secondary data-all" data-i18n="allColumns"></button><a class="btn btn--secondary data-csv" href="../../app/static/garments_worker_productivity.csv" download data-i18n="download"></a><button type="button" class="btn btn--secondary data-prev" data-i18n="previousPage"></button><span class="page-label t-small muted"></span><button type="button" class="btn btn--secondary data-next" data-i18n="nextPage"></button></span></div>
+      <div class="tc-pager">
+        <span class="tc-count t-small muted data-summary" role="status"></span>
+        <div class="tc-pager__btns">
+          <div class="tc-pager__tools">
+            <button type="button" class="btn btn--secondary data-all" data-i18n="allColumns"></button>
+            <a class="btn btn--secondary data-csv" href="../../app/static/garments_worker_productivity.csv" download data-i18n="download"></a>
+          </div>
+          <div class="tc-pager__pages">
+            <button type="button" class="btn btn--secondary data-prev" data-i18n="previousPage"></button>
+            <span class="page-label t-small muted" aria-live="polite"></span>
+            <button type="button" class="btn btn--secondary data-next" data-i18n="nextPage"></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -258,6 +271,12 @@
     </div>
   </div>
 </footer>
+
+<a class="btn btn--primary tc-return-forecast" href="#forecast" data-i18n-label="returnForecast" hidden>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 16V4m-5 5 5-5 5 5"/>
+  </svg>
+</a>
 
 <div class="language-curtain" aria-hidden="true" hidden><p></p></div>
 
