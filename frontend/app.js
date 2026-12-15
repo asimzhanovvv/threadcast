@@ -473,10 +473,11 @@ function createApp(site, info) {
     postStreamlit("streamlit:setComponentValue",{ value:{ id,model,values }, dataType:"json" });
   });
 
-  const reveals = new IntersectionObserver(entries => {
+  const reveals = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.classList.add("is-arriving");
-      else if (entry.boundingClientRect.top > 0) entry.target.classList.remove("is-arriving");
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-arriving");
+      observer.unobserve(entry.target);
     }
   },{ threshold:.16 });
   for (const part of site.querySelectorAll(".art-reveal")) reveals.observe(part);

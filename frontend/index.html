@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Threadcast: productivity forecasts for garment factory teams</title>
-<meta name="description" content="Pick a sewing or finishing team, its day and its plan, and a KNN model trained on 957 factory days says what share of the plan gets done.">
+<meta name="description" content="Forecast productivity for a sewing or finishing team with models trained on 957 records from a garment factory in Bangladesh.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Threadcast: productivity forecasts for garment factory teams">
 <meta property="og:description" content="Four regression models trained on the UCI garment workers data, one forecast per team and day.">
@@ -86,7 +86,7 @@
       <div class="hero__c">
         <a class="pill" href="#models"><span data-i18n="pill">Intro to ML final, group 12</span><span class="muted" data-i18n="pillMuted">See the four models</span></a>
         <h1 id="hero-h" data-i18n="h1">Forecast a garment team's day</h1>
-        <p class="hero__lead" data-i18n="lead">Pick a team, its day and its plan. A model trained on 957 factory days says how much of the plan gets done.</p>
+        <p class="hero__lead" data-i18n="lead">Pick a team, its day and its plan. The model forecasts how much of the plan the team will complete.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#forecast"><span data-i18n="action">Make a forecast</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#data" data-i18n="browse">Browse the data</a></div>
       </div>
       <div class="hero__window" role="img" data-i18n-label="metricsCaption">
@@ -183,6 +183,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="models-h"><span data-i18n="mdH">Four models, one test set.</span> <span class="muted" data-i18n="mdM">KNN misses by 8.9 points on a usual day.</span></h2>
+        <p data-i18n="trainingSplit">All four models trained on 957 records and were evaluated on the same 240 held-out records.</p>
       </div>
       <div class="grid tc-models"></div>
     </div>
@@ -205,7 +206,9 @@
   <section class="section" id="data" style="--h: 2; --hm: 1" aria-labelledby="data-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="data-h"><span data-i18n="dtH">The 1,197 days behind it.</span> <span class="muted" data-i18n="dtM">Pick any day to load it into the workbench.</span></h2>
+        <h2 id="data-h"><span data-i18n="dtH">1,197 factory records.</span> <span class="muted" data-i18n="dtM">From a garment factory in Bangladesh.</span></h2>
+        <p data-i18n="datasetOrigin">From January 1 to March 11, 2015, the factory recorded sewing and finishing teams' daily targets, staffing, overtime, downtime and actual productivity. Each row describes one team on one date.</p>
+        <a class="tc-data-source" href="https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees" data-i18n="credit">Data: UCI, Productivity Prediction of Garment Employees</a>
       </div>
       <div class="grid tc-toolbar">
         <div class="tc-field span-3"><label id="dept-filter-label" class="tc-label" data-i18n="colDepartment">Department</label><div class="tc-select"><select class="tc-dd-btn data-department" aria-labelledby="dept-filter-label"></select></div></div>

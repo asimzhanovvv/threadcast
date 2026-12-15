@@ -5,10 +5,11 @@ function characterReel(scene, site, onAmbient) {
   const context = canvas.getContext("2d");
   const tracks = {};
   const sheets = new Map();
-  const sheetLimit = matchMedia("(pointer: coarse)").matches ? 7 : 10;
+  const mouseGaze = matchMedia("(hover: hover) and (pointer: fine)");
+  const sheetLimit = mouseGaze.matches ? 10 : 7;
   let manifest, setup, visible = false, frame = 0;
-  let phase = "idle", started = 0, pointer = 0, lastPointer = 0, lastPaint = null;
-  let gaze = null, ambient = null, nextAmbient = 0;
+  let phase = "idle", started = 0, pointer = 0, lastPointer = -Infinity, lastPaint = null;
+  let gaze = null, ambient = null, nextAmbient = 0, lastAmbient = null;
 
   function requestSheet(track, index) {
     const file = track?.sheets[index];
@@ -56,7 +57,7 @@ function characterReel(scene, site, onAmbient) {
           tracks.reveal = asset.reveal;
           const { center, left, right } = asset.idle.look;
           warm(tracks.idle, center, center);
-          warm(tracks.idle, Math.min(left, right), Math.max(left, right));
+          if (mouseGaze.matches) warm(tracks.idle, Math.min(left, right), Math.max(left, right));
           if (asset.reveal) warm(tracks.reveal, asset.reveal.knit[0], asset.reveal.knit[0] + 4);
           if (phase === "knitting") warmKnitting();
         })
@@ -67,10 +68,10 @@ function characterReel(scene, site, onAmbient) {
 
   function paint(name, index) {
     const track = tracks[name];
-    if (!track) return;
+    if (!track) return false;
     const selected = Math.min(track.frames - 1, Math.max(0, Math.round(index)));
     const key = `${name}-${selected}`;
-    if (lastPaint === key && scene.classList.contains("has-motion")) return;
+    if (lastPaint === key && scene.classList.contains("has-motion")) return true;
     const { width, height, columns, rows } = manifest;
     const count = columns * rows;
     const cell = selected % count;
@@ -78,37 +79,45 @@ function characterReel(scene, site, onAmbient) {
     const image = requestSheet(track, sheet);
     const nextSheet = sheet + (name === "idle" && pointer < 0 && !ambient ? -1 : 1);
     if (cell === 1 || !image) requestSheet(track, nextSheet);
-    if (!image) return;
+    if (!image) return false;
     context.clearRect(0, 0, width, height);
     context.drawImage(image, (cell % columns) * width, Math.floor(cell / columns) * height,
       width, height, 0, 0, width, height);
     lastPaint = key;
     scene.classList.add("has-motion");
+    return true;
   }
 
   function drawIdle(now) {
     const track = tracks.idle;
     if (!track) return;
     const { look } = track;
-    const pressed = now - lastPointer < 1850;
-    if (!nextAmbient) nextAmbient = now + 2350;
+    const pressed = mouseGaze.matches && now - lastPointer < 1850;
+    const initialPause = mouseGaze.matches ? 2350 : 650;
+    if (!nextAmbient) nextAmbient = now + initialPause;
     if (!pressed && !ambient && now > nextAmbient) {
-      const range = track.ambient[Math.floor(Math.random() * track.ambient.length)];
+      const choices = track.ambient.length > 1 ? track.ambient.filter(range => range !== lastAmbient) : track.ambient;
+      const range = choices[Math.floor(Math.random() * choices.length)];
       if (range) {
-        ambient = { start:now, range };
-        onAmbient();
+        lastAmbient = range;
+        ambient = { index:range[0], nextFrame:now, range };
       }
     }
     if (ambient && !pressed) {
-      const index = ambient.range[0] + (now - ambient.start) * manifest.fps / 1000;
-      if (index <= ambient.range[1]) {
-        paint("idle", index);
-        gaze = index;
+      const { index, nextFrame, range } = ambient;
+      if (now < nextFrame) return;
+      warm(track, index, Math.min(index + 12, range[1]));
+      if (!paint("idle", index)) return;
+      if (index === range[0]) onAmbient();
+      if (index < range[1]) {
+        ambient.index++;
+        ambient.nextFrame = now + 1000 / manifest.fps;
         return;
       }
       ambient = null;
       gaze = look.center;
-      nextAmbient = now + 3400 + Math.random() * 2800;
+      nextAmbient = now + (mouseGaze.matches ? 3400 : 1650) + Math.random() * 1600;
+      return;
     }
     if (pressed && ambient) {
       ambient = null;
@@ -156,15 +165,17 @@ function characterReel(scene, site, onAmbient) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!site.isConnected) { observer.disconnect(); return; }
       visible = entry.isIntersecting;
+      scene.classList.toggle("is-in-view", visible);
       if (visible) { activate(); kick(); }
     }, { rootMargin:"230px" });
     observer.observe(scene);
   } else {
     visible = true;
+    scene.classList.add("is-in-view");
     activate();
   }
   site.addEventListener("pointermove", event => {
-    if (!visible || event.pointerType !== "mouse") return;
+    if (!visible || !mouseGaze.matches || event.pointerType !== "mouse") return;
     const bounds = canvas.getBoundingClientRect();
     if (bounds.width === 0) return;
     pointer = Math.min(1,Math.max(-1,2 * (event.clientX - bounds.left) / bounds.width - 1));
@@ -180,7 +191,7 @@ function characterReel(scene, site, onAmbient) {
       scene.classList.remove("is-lifting");
       gaze = null;
       ambient = null;
-      nextAmbient = performance.now() + 2350;
+      nextAmbient = 0;
       kick();
     },
     knit() {

@@ -306,7 +306,6 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
   .tc-bubble { left: 16px; right: 16px; top: 92px; max-width: none; }
   .tc-granny { transform: translate(-50%, -40%); }
   .tc-stage { height: 580px; }
-  .tc-model > p { display: none; }
 }
 
 .hero--centred .hero__lead { color: var(--ink); }
