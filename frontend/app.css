@@ -72,9 +72,15 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
 
 .tc-panel { position: relative; border-left: 1px solid var(--line); min-height: 0; display: grid; }
 .tc-form, .tc-result { display: flex; flex-direction: column; min-height: 0; padding: 20px 24px 20px; gap: 16px; }
-.tc-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); }
-.tc-steps button { height: 36px; border: 0; border-radius: calc(var(--r-md) - 4px); background: none; font: 500 14px/1 var(--font-text); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-.tc-steps button b { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font: 500 12px/1 var(--font-mono); background: var(--line); color: var(--ink); }
+.tc-steps { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); }
+.tc-steps button { height: 36px; padding: 0 4px; border: 0; border-radius: calc(var(--r-md) - 4px); background: none; font: 500 14px/1 var(--font-text); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.tc-steps button b { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font: 500 12px/1 var(--font-mono); background: var(--line); color: var(--ink); }
+.tc-step-label-short { display: none; }
+@container (max-width: 430px) {
+  .tc-steps button { font-size: 13px; gap: 4px; }
+  .tc-step-label { display: none; }
+  .tc-step-label-short { display: inline; }
+}
 .tc-steps button[aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
 .tc-steps button[aria-selected="true"] b { background: var(--accent); color: var(--accent-ink); }
 .tc-body { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
@@ -171,10 +177,10 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
 .tc-note { padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 8%, var(--bg)); font-size: 14px; }
 .tc-note b { display: block; font-weight: 500; margin-bottom: 2px; }
 
-/* The workbench and the model cards need room to grow on short desktop viewports. */
+/* Let content grow beyond its minimum section height on short desktop viewports. */
 @media (min-width: 1280px) {
-  :is(#forecast, #models) { height: auto; min-height: 100vh; min-height: 100svh; }
-  :is(#forecast, #models) > .wrap { height: auto; }
+  :is(#forecast, #models, #data) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); }
+  :is(#forecast, #models, #data) > .wrap { height: auto; }
 }
 
 /* ---------------------------------------------------------------- models */
@@ -300,7 +306,6 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
   .tc-form, .tc-result { padding: 16px; }
   .tc-body { height: 650px; }
   .tc-row2 { grid-template-columns: 1fr; }
-  .tc-steps button { font-size: 13px; gap: 6px; }
   .tc-foot { flex-wrap: wrap; }
   .tc-foot .tc-predict, .tc-foot .tc-again { margin-left: 0; flex: 1 1 100%; order: -1; }
   .tc-foot .btn--secondary { flex: 1; }

@@ -137,7 +137,7 @@ fieldset .bounds-note { margin-top:8px; }
 .range-notice { margin:0; overflow-wrap:anywhere; }
 .form-status:not(.tc-sr) { font-size:14px; color:var(--accent); }
 
-.tc-table.data-window { overflow-x:auto; }
+.tc-table.data-window { flex:none; overflow-x:auto; }
 .tc-data-source { width:fit-content; color:var(--action); text-decoration:underline; text-underline-offset:3px; }
 .data-table .sort-key, .data-table .use-record { padding:0; line-height:inherit; background:none; border:0; color:inherit; font:inherit; text-align:inherit; cursor:pointer; }
 .data-table .use-record:hover { color:var(--action); }

@@ -138,9 +138,15 @@
           <form class="tc-form form" aria-labelledby="forecast-h">
             <input type="hidden" name="model" value="knn">
             <div class="tc-steps" role="tablist" data-i18n-label="formTitle">
-              <button id="shift-tab" type="button" role="tab" data-step="0" aria-controls="shift-panel"><b aria-hidden="true">1</b><span data-i18n="shiftStep"></span></button>
-              <button id="plan-tab" type="button" role="tab" data-step="1" aria-controls="plan-panel"><b aria-hidden="true">2</b><span data-i18n="planStep"></span></button>
-              <button id="floor-tab" type="button" role="tab" data-step="2" aria-controls="floor-panel"><b aria-hidden="true">3</b><span data-i18n="floorStep"></span></button>
+              <button id="shift-tab" type="button" role="tab" data-step="0" aria-controls="shift-panel" data-i18n-label="shiftStep">
+                <b aria-hidden="true">1</b><span class="tc-step-label" data-i18n="shiftStep"></span><span class="tc-step-label-short" data-i18n="shiftStepShort"></span>
+              </button>
+              <button id="plan-tab" type="button" role="tab" data-step="1" aria-controls="plan-panel" data-i18n-label="planStep">
+                <b aria-hidden="true">2</b><span class="tc-step-label" data-i18n="planStep"></span><span class="tc-step-label-short" data-i18n="planStepShort"></span>
+              </button>
+              <button id="floor-tab" type="button" role="tab" data-step="2" aria-controls="floor-panel" data-i18n-label="floorStep">
+                <b aria-hidden="true">3</b><span class="tc-step-label" data-i18n="floorStep"></span><span class="tc-step-label-short" data-i18n="floorStepShort"></span>
+              </button>
             </div>
             <div class="preset-picker">
               <label for="field-example" class="tc-label" data-i18n="examples"></label>

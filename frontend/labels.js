@@ -73,6 +73,7 @@ Object.assign(WORDS, {
   appAria:["Forecast workbench","Мастерская прогнозов"], start:["Start from","Начать с"],
   customExample:["Custom","Свои параметры"], edit:["Edit the inputs","Изменить данные"],
   shiftStep:["Team and day","Бригада и день"], floorStep:["On the floor","В цеху"],
+  shiftStepShort:["Team","Смена"], planStepShort:["Plan","План"], floorStepShort:["Floor","Цех"],
   mdH:["Four models, one test set.","Четыре модели, одна тестовая выборка."],
   mdM:["KNN misses by 8.9 points on a usual day.","Средняя абсолютная ошибка KNN — 8,9 пункта."],
   trainingSplit:["We trained all four models on 957 records and evaluated them on the same 240 held-out records.","Мы обучили все четыре модели на 957 записях и проверили их на одних и тех же 240 записях из тестовой выборки."],
