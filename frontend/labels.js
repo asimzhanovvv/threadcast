@@ -98,6 +98,7 @@ Object.assign(WORDS, {
   loadShift:["Load →","Загрузить →"], allDepartments:["All departments","Все цеха"], allTeams:["All teams","Все бригады"],
   allColumns:["All columns","Все столбцы"], compactColumns:["Fewer columns","Меньше столбцов"],
   testMAE:["MAE, test","MAE на тесте"], testRMSE:["RMSE, test","RMSE на тесте"], testR2:["R², test","R² на тесте"], testCV:["R², 5-fold CV","R², 5-кратная CV"],
+  showMetrics:["All metrics","Все метрики"], hideMetrics:["Fewer metrics","Свернуть метрики"],
   recommended:["Best MAE","Лучший MAE"], aboutKnn:["Averages the 10 most similar shifts.","Усредняет продуктивность 10 похожих смен."],
   aboutSvr:["Fits a smooth nonlinear relationship.","Оценивает плавную нелинейную зависимость."],
   aboutTree:["Splits shifts into groups by input values.","Делит смены на группы по входным признакам."],

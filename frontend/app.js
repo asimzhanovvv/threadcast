@@ -97,6 +97,7 @@ function createApp(site, info) {
   const controls = createControls(form,info,i18n);
   const menus = createSelectMenus(site);
   const actor = characterReel(scene,site,idleThought);
+  const expandedModels = new Set();
   let pending = null, result = null, observed = null, message = null, sequence = 0;
   let tone = "thoughtShift", step = 0, idleTimer = 0, selectedExample = "0";
   let switchingLanguage = false;
@@ -150,6 +151,8 @@ function createApp(site, info) {
     find(".tc-models").replaceChildren(...MODEL_IDS.map((key,index) => {
       const article = node("article",key === "knn" ? "tc-model span-3 is-best" : "tc-model span-3");
       const heading = node("h3","",modelName(key));
+      heading.id = `model-${key}-heading`;
+      article.setAttribute("aria-labelledby", heading.id);
       if (key === "knn") heading.append(node("span","tc-tag",i18n.text("recommended")));
       const description = node("p","",i18n.text(["aboutKnn","aboutSvr","aboutTree","aboutLinear"][index]));
       const chart = node("canvas","tc-scatter");
@@ -162,10 +165,27 @@ function createApp(site, info) {
         ["rmse","testRMSE",maximum("rmse"),4],["r2","testR2",.5,3],["cv","testCV",.5,3]]) {
         const value = metrics[key][measurement];
         const row = node("div","tc-mrow");
+        row.id = `model-${key}-${measurement}`;
+        row.classList.toggle("tc-mrow--extra", measurement === "rmse" || measurement === "cv");
         row.append(node("span","",i18n.text(label)),node("b","",i18n.number(value,{ minimumFractionDigits:digits,maximumFractionDigits:digits })),plotBar(value/scale));
         measures.append(row);
       }
-      content.append(chart,measures);
+      const details = node("button","btn btn--secondary tc-model-details");
+      details.type = "button";
+      details.setAttribute("aria-controls", `model-${key}-rmse model-${key}-cv`);
+      function updateDetails() {
+        const expanded = expandedModels.has(key);
+        article.classList.toggle("is-expanded", expanded);
+        details.setAttribute("aria-expanded", String(expanded));
+        details.textContent = i18n.text(expanded ? "hideMetrics" : "showMetrics");
+      }
+      details.addEventListener("click", () => {
+        if (expandedModels.has(key)) expandedModels.delete(key);
+        else expandedModels.add(key);
+        updateDetails();
+      });
+      updateDetails();
+      content.append(chart,measures,details);
       article.append(heading,description,content);
       return article;
     }));
