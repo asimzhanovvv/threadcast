@@ -95,7 +95,7 @@ Object.assign(WORDS, {
   hours:["hours","ч"], idleToggle:["Was the line idle?","Был простой?"],
   typical:["Typical model error","Обычная ошибка модели"], allForecasts:["All four models, same day","Все четыре модели на одной смене"],
   targetLine:["The dark line marks the target.","Черта обозначает план."], points:["pts","п.п."],
-  loadShift:["Load →","Загрузить →"], allDepartments:["All departments","Все цеха"], allTeams:["All teams","Все бригады"],
+  loadShift:["Load shift into forecast","Загрузить смену в прогноз"], allDepartments:["All departments","Все цеха"], allTeams:["All teams","Все бригады"],
   allColumns:["All columns","Все столбцы"], compactColumns:["Fewer columns","Меньше столбцов"],
   testMAE:["MAE, test","MAE на тесте"], testRMSE:["RMSE, test","RMSE на тесте"], testR2:["R², test","R² на тесте"], testCV:["R², 5-fold CV","R², 5-кратная CV"],
   showMetrics:["All metrics","Все метрики"], hideMetrics:["Fewer metrics","Свернуть метрики"],

@@ -3,6 +3,12 @@ const SOURCE_COLUMNS = Object.keys(FIELDS).filter(key => key !== "month");
 const COMPACT_COLUMNS = ["date","department","team","day","targeted_productivity","smv","over_time","incentive","no_of_workers","actual_productivity"];
 const HIDE_SMALL = ["smv","over_time","incentive","no_of_workers","day"];
 const HIDE_MEDIUM = ["incentive","over_time"];
+const TABLE_HEADINGS = {
+  targeted_productivity:["Plan, %","План, %"],
+  actual_productivity:["Actual, %","Факт, %"],
+  smv:["SMV, min","SMV, мин"],
+  wip:["WIP","WIP"],
+};
 
 function isoDate(value) {
   const [month, day, year] = value.split("/");
@@ -29,8 +35,9 @@ function createExplorer(site, i18n, info, loadShift) {
   const summary = find(".data-summary");
   const previous = find(".data-prev");
   const next = find(".data-next");
-  const dataHeader = find(".data-table thead tr");
-  const dataBody = find(".data-table tbody");
+  const table = find(".data-table");
+  const dataHeader = table.tHead.rows[0];
+  const dataBody = table.tBodies[0];
   const columnsGrid = find(".column-grid");
   let rows = null;
   let request = null;
@@ -89,6 +96,7 @@ function createExplorer(site, i18n, info, loadShift) {
       !fullTable && HIDE_MEDIUM.includes(key) ? "tc-hide-md" : "",
     ].filter(Boolean).join(" ");
     const toggle = find(".data-all");
+    table.classList.toggle("is-full", fullTable);
     toggle.textContent = i18n.text(fullTable ? "compactColumns" : "allColumns");
     toggle.setAttribute("aria-pressed", String(fullTable));
     const filtered = filters().sort(compare);
@@ -104,8 +112,15 @@ function createExplorer(site, i18n, info, loadShift) {
       th.scope = "col";
       const active = key === sort.key;
       if (active) th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
-      const button = node("button", "sort-key", i18n.field(key));
-      if (active) button.append(node("span", "arr", sort.direction === 1 ? "↑" : "↓"));
+      const label = i18n.field(key);
+      const button = node("button", "sort-key", TABLE_HEADINGS[key] ? i18n.pair(TABLE_HEADINGS[key]) : label);
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      if (active) {
+        const arrow = node("span", "arr", sort.direction === 1 ? "↑" : "↓");
+        arrow.setAttribute("aria-hidden", "true");
+        button.append(arrow);
+      }
       button.type = "button";
       button.addEventListener("click", () => {
         sort = { key, direction:active ? -sort.direction : 1 };
@@ -116,8 +131,10 @@ function createExplorer(site, i18n, info, loadShift) {
       th.append(button);
       return th;
     }));
-    const actionHeader = node("th", "tc-hide-sm");
-    actionHeader.append(node("span", "tc-sr", i18n.text("loadShift")));
+    const loadLabel = i18n.text("loadShift");
+    const actionHeader = node("th", "tc-load-cell tc-hide-sm");
+    actionHeader.scope = "col";
+    actionHeader.append(node("span", "tc-sr", loadLabel));
     dataHeader.append(actionHeader);
     const pageRows = filtered.slice(page * pageSize, (page + 1) * pageSize);
     dataBody.replaceChildren(...pageRows.map(row => {
@@ -137,8 +154,14 @@ function createExplorer(site, i18n, info, loadShift) {
         if (row[key] === "") { td.classList.add("missing-cell"); td.title = i18n.text("missing"); }
         tr.append(td);
       }
-      const load = node("td", "tc-hide-sm");
-      load.append(node("span", "tc-load", i18n.text("loadShift")));
+      const load = node("td", "tc-load-cell tc-hide-sm");
+      const action = node("button", "tc-load");
+      action.type = "button";
+      action.title = loadLabel;
+      action.setAttribute("aria-label", loadLabel);
+      action.innerHTML = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>';
+      action.addEventListener("click", () => useRow(row));
+      load.append(action);
       tr.append(load);
       tr.addEventListener("click", event => {
         if (!event.target.closest("button")) useRow(row);
