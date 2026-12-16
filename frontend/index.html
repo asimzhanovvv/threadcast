@@ -114,7 +114,7 @@
   <section class="section" id="forecast" style="--h: 1; --hm: 2" aria-labelledby="forecast-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="forecast-h" tabindex="-1"><span data-i18n="fcH">Make a forecast.</span> <span class="muted" data-i18n="fcM">Granny knits the answer.</span></h2>
+        <h2 id="forecast-h"><span data-i18n="fcH">Make a forecast.</span> <span class="muted" data-i18n="fcM">Granny knits the answer.</span></h2>
       </div>
       <div class="tc-app" role="region" data-i18n-label="appAria">
         <div class="tc-stage scene art-reveal">
@@ -134,7 +134,7 @@
             <p class="result-caution tc-hint" data-i18n="outsideTraining" hidden></p>
           </div>
         </div>
-        <div class="tc-panel art-reveal">
+        <div class="tc-panel art-reveal" id="predict-controls">
           <form class="tc-form form" aria-labelledby="forecast-h">
             <input type="hidden" name="model" value="knn">
             <div class="tc-steps" role="tablist" data-i18n-label="formTitle">
@@ -272,7 +272,7 @@
   </div>
 </footer>
 
-<a class="btn btn--primary tc-return-forecast" href="#forecast" data-i18n-label="returnForecast" hidden>
+<a class="btn btn--primary tc-return-forecast" href="#predict-controls" data-i18n-label="returnForecast" hidden>
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M10 16V4m-5 5 5-5 5 5"/>
   </svg>

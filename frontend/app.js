@@ -504,9 +504,9 @@ function createApp(site, info) {
 
   const mobileLayout = matchMedia("(max-width: 639px)");
   const returnLink = find(".tc-return-forecast");
-  const dataSection = find("#data");
+  const header = find(".nav");
   function updateReturnLink() {
-    const hidden = !mobileLayout.matches || dataSection.getBoundingClientRect().top > innerHeight / 2;
+    const hidden = !mobileLayout.matches || workbench.getBoundingClientRect().bottom > header.offsetHeight;
     if (returnLink.hidden !== hidden) returnLink.hidden = hidden;
   }
 
@@ -515,7 +515,10 @@ function createApp(site, info) {
       if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       navigate(link.hash);
-      if (link === returnLink) find("#forecast-h").focus({ preventScroll:true });
+      if (link === returnLink) {
+        if (result) find(".tc-edit").focus({ preventScroll:true });
+        else controls.focusStep();
+      }
     });
   }
   addEventListener("scroll",updateReturnLink,{ passive:true });
