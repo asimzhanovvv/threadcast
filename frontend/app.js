@@ -103,6 +103,7 @@ function createApp(site, info) {
   let switchingLanguage = false;
 
   const modelName = key => key === "knn" ? "KNN (k = 10)" : i18n.text(key);
+  const pipeline = createForecastPipeline(find("#forecast-pipeline"),i18n,modelName);
   const rangeMessage = keys => `${i18n.text("outsideTraining")} · ${keys.map(key => i18n.field(key)).join(", ")}`;
 
   function say(key) {
@@ -235,7 +236,7 @@ function createApp(site, info) {
     find("#result-model").textContent = modelName(key);
     resultCaution.hidden = !result.outside.length;
     const lead = node("p","tc-verdict");
-    lead.append(node("em","",i18n.percent(value)),` ${i18n.text("winA")}.`);
+    lead.append(`${i18n.text("prediction")}: `,node("em","",i18n.percent(value)));
     const rows = node("div","tc-kv");
     const details = [[i18n.text("targetField"),i18n.percent(result.target,0)],
       [i18n.text("typical"),`± ${i18n.number(info.metrics[key].mae*100,{maximumFractionDigits:1})} ${i18n.text("points")}`]];
@@ -246,7 +247,10 @@ function createApp(site, info) {
       rows.append(row);
     }
     const bars = node("div","tc-bars");
-    bars.append(node("p","",i18n.text("allForecasts")));
+    const barsHeading = node("div","tc-bars-heading");
+    pipeline.update(result,key);
+    barsHeading.append(node("p","",i18n.text("allForecasts")),pipeline.toggle);
+    bars.append(barsHeading);
     for (const name of MODEL_IDS) {
       const row = node("div",name === key ? "tc-bar is-on" : "tc-bar");
       const bar = plotBar(result.predictions[name]/1.2);
@@ -285,7 +289,10 @@ function createApp(site, info) {
     workbench.classList.toggle("is-result",Boolean(value));
     scene.classList.toggle("is-done",Boolean(value));
     if (value) actor.finish();
-    else actor.reset();
+    else {
+      actor.reset();
+      pipeline.update(null);
+    }
     renderStatus();
   }
 
@@ -421,7 +428,7 @@ function createApp(site, info) {
         return;
       }
       message = null;
-      setResult({ predictions:reply.predictions, observed:request.observed, target:request.target,
+      setResult({ predictions:reply.predictions, pipeline:reply.pipeline, observed:request.observed, target:request.target,
         outside:request.outside });
       say("thoughtDone");
       if (innerWidth < 1024 && score.getBoundingClientRect().bottom < 0) {
@@ -505,8 +512,9 @@ function createApp(site, info) {
   const mobileLayout = matchMedia("(max-width: 639px)");
   const returnLink = find(".tc-return-forecast");
   const header = find(".nav");
+  const forecastContent = find("#forecast .wrap");
   function updateReturnLink() {
-    const hidden = !mobileLayout.matches || workbench.getBoundingClientRect().bottom > header.offsetHeight;
+    const hidden = !mobileLayout.matches || forecastContent.getBoundingClientRect().bottom > header.offsetHeight;
     if (returnLink.hidden !== hidden) returnLink.hidden = hidden;
   }
 

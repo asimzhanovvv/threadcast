@@ -115,7 +115,7 @@ function nav() {
 
 function tabs() {
   const parts = t => (t.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean).map(id => document.getElementById(id)).filter(Boolean);
-  document.querySelectorAll('[role="tablist"]').forEach(list => {
+  document.querySelectorAll('[role="tablist"]:not([data-manual-tabs])').forEach(list => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     let first = true;
     const select = (tab, focus) => {

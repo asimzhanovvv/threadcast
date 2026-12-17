@@ -35,7 +35,7 @@ def encode(frame):
     return pd.get_dummies(frame, columns=CATEGORICAL, dtype=int)
 
 
-def prepare_row(bundle, row, info):
+def prepare_row(bundle, row, info, *, trace=None):
     if not isinstance(row, dict):
         raise ValueError("Invalid prediction input")
 
@@ -54,7 +54,12 @@ def prepare_row(bundle, row, info):
         validated[field] = value
 
     features = encode(pd.DataFrame([validated])).reindex(columns=bundle["columns"], fill_value=0)
+    if trace is not None:
+        trace["inputs"] = validated
+        trace["encoded"] = features.iloc[0].to_dict()
     features[SCALED] = bundle["scaler"].transform(features[SCALED])
+    if trace is not None:
+        trace["scaled"] = features[SCALED].iloc[0].to_dict()
     return features
 
 
@@ -64,6 +69,6 @@ def predict(bundle, model, row, info):
     return float(bundle["models"][model].predict(prepare_row(bundle, row, info))[0])
 
 
-def predict_all(bundle, row, info):
-    features = prepare_row(bundle, row, info)
+def predict_all(bundle, row, info, *, trace=None):
+    features = prepare_row(bundle, row, info, trace=trace)
     return {key: float(bundle["models"][key].predict(features)[0]) for key in MODEL_KEYS}

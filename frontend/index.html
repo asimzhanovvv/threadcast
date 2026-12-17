@@ -86,7 +86,7 @@
       <div class="hero__c">
         <a class="pill" href="#models"><span data-i18n="pill">Intro to ML final, group 12</span><span class="muted" data-i18n="pillMuted">See the four models</span></a>
         <h1 id="hero-h" data-i18n="h1">Forecast a garment team's day</h1>
-        <p class="hero__lead" data-i18n="lead">Pick a team, its day and its plan. The model forecasts how much of the plan the team will complete.</p>
+        <p class="hero__lead" data-i18n="lead">Pick a team, its day and its target. Compare the predicted productivity with the daily target.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#forecast"><span data-i18n="action">Make a forecast</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#data" data-i18n="browse">Browse the data</a></div>
       </div>
       <div class="hero__window" role="img" data-i18n-label="metricsCaption">
@@ -102,7 +102,7 @@
               <div class="tc-win__out">
                 <p class="tc-win__q" data-i18n="winQ">Target 80%, 58 workers, 1 style change</p>
                 <p class="tc-win__tool tc-mono" data-step data-i18n="winTool">Finding the 10 most similar days</p>
-                <p class="tc-win__a" data-step><span class="tc-big"></span> <span data-i18n="winA">of the plan</span></p>
+                <p class="tc-win__a" data-step><span data-i18n="prediction"></span>: <span class="tc-big"></span></p>
               </div>
             </div>
           </div>
@@ -182,6 +182,7 @@
           </div>
         </div>
       </div>
+      <section class="tc-forecast-pipeline" id="forecast-pipeline" aria-labelledby="forecast-pipeline-heading" hidden></section>
     </div>
   </section>
 
@@ -294,6 +295,7 @@
 <script src="select-menus.js"></script>
 <script src="explorer.js"></script>
 <script src="reel.js"></script>
+<script src="forecast-pipeline.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -76,8 +76,10 @@ if isinstance(request, dict) and request.get("id") and request["id"] != st.sessi
         model = request.get("model")
         if model not in MODEL_KEYS:
             raise ValueError("Invalid model")
-        response["predictions"] = predict_all(model_bundle, request.get("values"), info)
+        trace = {}
+        response["predictions"] = predict_all(model_bundle, request.get("values"), info, trace=trace)
         response["value"] = response["predictions"][model]
+        response["pipeline"] = trace
     except ValueError:
         response["error"] = "inputError"
     st.session_state.response = response
