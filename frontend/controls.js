@@ -108,6 +108,20 @@ function rangeHint(key, control) {
   return hint;
 }
 
+// Inputs only accept values the models have seen (min and max of the dataset).
+function keepInRange(input, min, max) {
+  // the mouse wheel must not change a number by accident: drop focus and let the page scroll
+  input.addEventListener("wheel", () => { if (document.activeElement === input) input.blur(); }, { passive:true });
+  // a typed value outside the range is moved to the nearest edge, and the user sees the new value
+  input.addEventListener("change", () => {
+    if (input.value === "" || !Number.isFinite(input.valueAsNumber)) return;
+    const fixed = Math.min(max, Math.max(min, input.valueAsNumber));
+    if (fixed === input.valueAsNumber) return;
+    input.value = fixed;
+    input.dispatchEvent(new Event("input", { bubbles:true }));
+  });
+}
+
 function targetDial(input) {
   const row = node("div", "tc-dial-row");
   const dial = node("div", "tc-dial");
@@ -137,7 +151,7 @@ function targetDial(input) {
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
     const turn = (Math.atan2(y,x) / (Math.PI * 2) + 1.25) % 1;
-    input.value = Math.round(turn * 100);
+    input.value = Math.min(Number(input.max), Math.max(Number(input.min), Math.round(turn * 100)));
     input.dispatchEvent(new Event("input", { bubbles:true }));
   }
   dial.addEventListener("pointerdown", event => {
@@ -156,8 +170,9 @@ function numberControl(key, info) {
   const config = NUMBERS[key];
   const scale = config.scale ?? 1;
   const bounds = info.input_ranges[key];
-  const min = bounds.min * scale;
-  const max = bounds.max * scale;
+  // toFixed removes float noise such as 7.000000000000001
+  const min = Number((bounds.min * scale).toFixed(6));
+  const max = Number((bounds.max * scale).toFixed(6));
   const wide = key === "targeted_productivity" || key === "incentive";
   const field = node("div", wide ? "control tc-field wide" : "control tc-field");
   const label = fieldLabel(key, "label");
@@ -171,6 +186,7 @@ function numberControl(key, info) {
   input.max = max;
   input.step = "any";
   label.htmlFor = input.id;
+  keepInRange(input, min, max);
   const unit = config.unit === "%" ? node("span", "unit", "%") : translated(config.unit);
   unit.classList.add("u");
   field.append(label);
