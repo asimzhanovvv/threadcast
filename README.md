@@ -115,4 +115,28 @@ The [UCI Productivity Prediction of Garment Employees dataset](https://archive.i
 
 Exact package versions are in [requirements.txt](requirements.txt). For Streamlit Community Cloud, choose Python 3.12 and set the entry point to [app.py](app.py). The app requires no service credentials.
 
+## Team
+
+Group 12, Intro to Machine Learning, KBTU.
+
+<table>
+  <tr>
+    <td align="center" width="180">
+      <a href="https://github.com/asimzhanovvv"><img src="https://github.com/asimzhanovvv.png?size=120" width="96" height="96" alt="Radmir Assimzhanov"><br><b>Radmir Assimzhanov</b></a><br>
+      <sub>Modelling lead</sub><br>
+      <sub>Models, app and deployment</sub>
+    </td>
+    <td align="center" width="180">
+      <a href="https://github.com/aknuraru"><img src="https://github.com/aknuraru.png?size=120" width="96" height="96" alt="Ryskul Aknur"><br><b>Ryskul Aknur</b></a><br>
+      <sub>EDA lead</sub><br>
+      <sub>Data analysis and input limits</sub>
+    </td>
+    <td align="center" width="180">
+      <a href="https://github.com/Oberzie"><img src="https://github.com/Oberzie.png?size=120" width="96" height="96" alt="Sadyr Zhiger"><br><b>Sadyr Zhiger</b></a><br>
+      <sub>Report and presentation lead</sub><br>
+      <sub>Report, slides and tests</sub>
+    </td>
+  </tr>
+</table>
+
 Threadcast was built by **Group 12** for the **Intro to Machine Learning** final project at **KBTU**. The character artwork and animation were generated with Higgsfield. See the [bundled font licenses](frontend/fonts) and the [CSS notice](frontend/assets/LICENSE-taste-skill.txt).
