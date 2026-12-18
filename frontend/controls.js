@@ -2,7 +2,7 @@ const NUMBERS = {
   targeted_productivity:{ scale:100, step:.1, unit:"%", meter:true },
   smv:{ delta:.5, unit:"minutes", quick:[4,15,25,50] },
   no_of_workers:{ delta:.5, unit:"people", quick:[8,30,58] },
-  over_time:{ delta:1, unit:"hours", scale:1 / 60 },
+  over_time:{ delta:1, unit:"hours", scale:1 / 60, quick:[0,30,60,120] },
   wip:{ delta:100, unit:"pieces", quick:[0,500,1000] },
   incentive:{ delta:5, unit:"taka", meter:true },
   idle_time:{ delta:1, unit:"minutes" },
@@ -145,20 +145,45 @@ function targetDial(input) {
     knob.setAttribute("cx", 60 + 50 * Math.cos(angle));
     knob.setAttribute("cy", 60 + 50 * Math.sin(angle));
   }
-  function drag(event) {
-    if (!dial.hasPointerCapture(event.pointerId)) return;
+  // The ring is followed as one continuous turn, so dragging past the top does not
+  // jump from the minimum to the maximum: the value just stays at the edge.
+  let turned = 0;
+  let lastTurn = 0;
+  function pointerTurn(event) {
     const rect = dial.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
-    const turn = (Math.atan2(y,x) / (Math.PI * 2) + 1.25) % 1;
-    input.value = Math.min(Number(input.max), Math.max(Number(input.min), Math.round(turn * 100)));
+    return ((Math.atan2(y, x) / (Math.PI * 2) + 1.25) % 1) * 100;
+  }
+  function setValue(value) {
+    const fixed = Math.min(Number(input.max), Math.max(Number(input.min), Math.round(value)));
+    if (input.valueAsNumber === fixed) return;
+    input.value = fixed;
     input.dispatchEvent(new Event("input", { bubbles:true }));
+  }
+  function drag(event) {
+    if (!dial.hasPointerCapture(event.pointerId)) return;
+    const now = pointerTurn(event);
+    let step = now - lastTurn;
+    if (step > 50) step -= 100;
+    if (step < -50) step += 100;
+    lastTurn = now;
+    turned += step;
+    setValue(turned);
   }
   dial.addEventListener("pointerdown", event => {
     if (input.disabled || event.target === input) return;
     dial.setPointerCapture(event.pointerId);
-    drag(event);
+    lastTurn = turned = pointerTurn(event);
+    setValue(turned);
   });
+  // mouse wheel over the ring: one percent per notch, inside the allowed range
+  dial.addEventListener("wheel", event => {
+    if (input.disabled) return;
+    event.preventDefault();
+    const current = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : Number(input.min);
+    setValue(Math.round(current) + (event.deltaY < 0 ? 1 : -1));
+  }, { passive:false });
   dial.addEventListener("pointermove", drag);
   input.addEventListener("input", paint);
   row.addEventListener("refresh-control", paint);

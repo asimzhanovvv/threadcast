@@ -36,7 +36,9 @@ function createSelectMenus(site) {
     const gap = 6;
     const below = innerHeight - Math.max(rect.bottom, 0) - 2 * gap;
     const above = Math.min(rect.top, innerHeight) - 2 * gap;
-    const width = Math.min(Math.max(rect.width, 164), innerWidth - 2 * gap);
+    // as wide as the button, or wider when an option needs it, so no label is cut
+    menu.style.width = "max-content";
+    const width = Math.min(Math.max(rect.width, 164, menu.offsetWidth), innerWidth - 2 * gap);
     menu.style.width = `${width}px`;
     menu.style.left = `${Math.max(gap, Math.min(rect.left, innerWidth - width - gap))}px`;
     const up = below < Math.min(menu.scrollHeight + 2, 280) && above > below;

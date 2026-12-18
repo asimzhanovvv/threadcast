@@ -127,7 +127,7 @@ function createApp(site, info) {
   }
 
   function sampleLabel(values) {
-    return `${i18n.category("day",values.day,true)}, ${i18n.category("department",values.department).toLocaleLowerCase(i18n.language)}, ${i18n.field("team").toLocaleLowerCase(i18n.language)} ${values.team}`;
+    return `${i18n.category("department",values.department)}, ${i18n.field("team").toLocaleLowerCase(i18n.language)} ${values.team} (${i18n.category("day",values.day,true)})`;
   }
 
   function renderPreview() {

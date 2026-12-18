@@ -89,7 +89,7 @@ Object.assign(WORDS, {
   credit:["Data: UCI, Productivity Prediction of Garment Employees","Данные: UCI, Productivity Prediction of Garment Employees"],
   sewingDetail:["Makes the garment","Шьёт изделие"], finishingDetail:["Checks and packs","Проверяет и упаковывает"],
   noFriday:["Friday is a day off","Пятница — выходной"], monthYear:["Month, 2015","Месяц, 2015"],
-  targetField:["Daily target","Цель на день"], targetHint:["The team's target. Drag the ring or type a percentage.","План бригады. Потяни кольцо или введи процент."],
+  targetField:["Daily target","Цель на день"], targetHint:["The team's target. Drag the ring, scroll over it or type a percentage.","План бригады. Потяни кольцо, покрути над ним колесо или введи процент."],
   styleField:["Style changes today","Смены фасона за день"], overtimeField:["Overtime","Сверхурочные"],
   garmentMinutes:["Minutes per garment","Минут на изделие"], workersField:["Workers","Работники"],
   wipField:["Unfinished items","Незавершённые изделия"], bonus:["Bonus","Премия"], noBonus:["No bonus","Без премии"],
