@@ -93,6 +93,14 @@ The app loads the four fitted estimators, scaler, and feature order from [models
 python export_models.py static/garments_worker_productivity.csv
 ```
 
+### Tests
+
+[tests/test_model_io.py](tests/test_model_io.py) checks that the saved models reproduce the reported test metrics on the same 240 records, that every day in the dataset can be loaded into the form, and that numbers outside the dataset range or unknown categories such as Friday are rejected. The tests use Python's built-in `unittest`, so no extra packages are needed.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
 ## Dataset
 
 The [UCI Productivity Prediction of Garment Employees dataset](https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees) covers sewing and finishing teams at a garment factory in Bangladesh from January to March 2015. The forecast targets `actual_productivity`. Missing work-in-progress values are shown in Data and filled with zero for prediction. The dataset is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
