@@ -24,7 +24,7 @@ def load_bundle():
 @st.cache_data
 def load_info():
     info = json.loads((ROOT / "models" / "metadata.json").read_text(encoding="utf-8"))
-    info["input_ranges"] = input_ranges()
+    info["input_ranges"] = input_ranges(info["ranges"])
     bundle = load_bundle()
     records = pd.read_csv(ROOT / "static" / "garments_worker_productivity.csv")
     target = records.pop("actual_productivity")

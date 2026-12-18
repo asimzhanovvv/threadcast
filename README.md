@@ -29,7 +29,7 @@ Pick a sewing or finishing example, or enter your own shift. Threadcast estimate
 | :---: | :---: |
 | [![Model cards with actual-versus-predicted plots and error metrics](docs/readme/models.webp)](docs/readme/models.webp) | [![Factory records with filters and planned and actual productivity columns](docs/readme/data.webp)](docs/readme/data.webp) |
 
-- **Forecast** takes 14 inputs across Team and day, The plan, and On the floor. The form flags numeric inputs outside the training range.
+- **Forecast** takes 14 inputs across Team and day, The plan, and On the floor. Numeric inputs are limited to the smallest and largest values in the dataset, because the models cannot be trusted outside what they have seen. The form still flags values outside the training split.
 - **Models** shows actual-versus-predicted plots and evaluation metrics for all four regressors.
 - **Data** lets you search, filter, sort, and download the 1,197 records. Load any row into the forecast form.
 - **Columns** explains each field and shows its range or distribution.

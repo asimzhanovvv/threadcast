@@ -10,21 +10,14 @@ RAW_NUMERIC = [
 ]
 SCALED = [*RAW_NUMERIC[:-2], "log_incentive", "log_wip"]
 MODEL_KEYS = ("knn", "svr", "tree", "linear")
-INPUT_MAXIMUMS = {
-    "targeted_productivity": 1.0,
-    "smv": 120,
-    "over_time": 40000,
-    "idle_time": 600,
-    "idle_men": 100,
-    "no_of_style_change": 5,
-    "no_of_workers": 150,
-    "incentive": 10000,
-    "wip": 50000,
-}
 
 
-def input_ranges():
-    return {field: {"min": 0, "max": maximum} for field, maximum in INPUT_MAXIMUMS.items()}
+def input_ranges(ranges):
+    """Allowed input range for each number: from the smallest to the largest value in the dataset.
+
+    The models never saw values outside these ranges, so the app does not accept them.
+    """
+    return {field: {"min": ranges[field]["min"], "max": ranges[field]["max"]} for field in RAW_NUMERIC}
 
 
 def encode(frame):
@@ -44,13 +37,14 @@ def prepare_row(bundle, row, info, *, trace=None):
         if row.get(field) not in options:
             raise ValueError(f"Invalid {field}")
         validated[field] = row[field]
-    for field, bounds in input_ranges().items():
+    for field, bounds in input_ranges(info["ranges"]).items():
         try:
             value = float(row.get(field))
         except (ValueError, TypeError) as exc:
             raise ValueError(f"Invalid {field}") from exc
-        if not bounds["min"] <= value <= bounds["max"]:
-            raise ValueError(f"Invalid {field}")
+        # a tiny tolerance so that 80% typed in the form still counts as 0.8
+        if not bounds["min"] - 1e-9 <= value <= bounds["max"] + 1e-9:
+            raise ValueError(f"{field} is outside the dataset range")
         validated[field] = value
 
     features = encode(pd.DataFrame([validated])).reindex(columns=bundle["columns"], fill_value=0)
