@@ -163,6 +163,9 @@ html[data-grade="dark"] .tc-moon, html:not([data-grade="dark"]) .tc-sun { displa
 .tc-granny { transition: left .8s var(--ease); }
 .tc-verdict { font: var(--display-weight) 24px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
 .tc-verdict em { font-style: normal; color: var(--accent); }
+.tc-actual { margin-top: -4px; font-size: 16px; color: var(--ink); }
+.tc-actual b { font-weight: 600; }
+.tc-actual span { color: var(--muted); }
 .tc-kv { display: grid; }
 .tc-kv div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .tc-kv b { font-weight: 500; font-variant-numeric: tabular-nums; }

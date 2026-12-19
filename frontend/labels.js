@@ -21,7 +21,7 @@ const WORDS = {
   trainingRange:["Training range","Диапазон обучения"],
   outsideTraining:["Outside the training data","Вне обучающей выборки"],
   trainingCaution:["The forecast may be less reliable.","Прогноз может быть менее надёжным."],
-  prediction:["Predicted productivity","Прогноз продуктивности"], observed:["Observed","Фактически"],
+  prediction:["Predicted productivity","Прогноз продуктивности"], observed:["Actual in the dataset","Факт в датасете"], offBy:["model off by","ошибка модели"],
   loadedRow:["Dataset row loaded. Select Predict to compare with its recorded result.","Строка загружена. Нажми «Предсказать», чтобы сравнить с фактом."],
   starting:["Running the saved regression model.","Вычисляю прогноз по сохранённой модели."],
   timeout:["The connection timed out. Try Predict again.","Сервер не ответил вовремя. Попробуй ещё раз."],

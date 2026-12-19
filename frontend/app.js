@@ -240,7 +240,6 @@ function createApp(site, info) {
     const rows = node("div","tc-kv");
     const details = [[i18n.text("targetField"),i18n.percent(result.target,0)],
       [i18n.text("typical"),`± ${i18n.number(info.metrics[key].mae*100,{maximumFractionDigits:1})} ${i18n.text("points")}`]];
-    if (result.observed !== null) details.push([i18n.text("observed"),i18n.percent(result.observed)]);
     for (const [label,detail] of details) {
       const row = node("div");
       row.append(node("span","",label),node("b","",detail));
@@ -259,7 +258,14 @@ function createApp(site, info) {
       bars.append(row);
     }
     bars.append(node("p","tc-hint",i18n.text("targetLine")));
-    resultBody.replaceChildren(lead,rows);
+    // a day loaded from the dataset (an example or a row of the Data table) also shows what really happened
+    const actual = node("p","tc-actual");
+    if (result.observed !== null) {
+      const off = i18n.number(Math.abs(value - result.observed)*100,{maximumFractionDigits:1});
+      actual.append(`${i18n.text("observed")}: `,node("b","",i18n.percent(result.observed)),
+        node("span","",` (${i18n.text("offBy")} ${off} ${i18n.text("points")})`));
+    }
+    resultBody.replaceChildren(...(result.observed !== null ? [lead,actual,rows] : [lead,rows]));
     if (result.outside.length) {
       const warning = node("p","tc-note range-notice");
       warning.append(node("b","",rangeMessage(result.outside)),i18n.text("trainingCaution"));
